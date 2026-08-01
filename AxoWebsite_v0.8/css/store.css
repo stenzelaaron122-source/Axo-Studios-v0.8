@@ -1,0 +1,368 @@
+/* ===================================================
+   AXO STUDIOS – store.css (v0.8)
+   Store-Suche, Filter, Produktkarten, Produkt-Modal
+=================================================== */
+
+/* ---------- Store Controls (Suche + Filter) ---------- */
+.store-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 50px;
+}
+
+.store-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border-radius: 18px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    min-width: 240px;
+    flex: 1 1 260px;
+    max-width: 360px;
+}
+
+.store-search input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 15px;
+    color: var(--text-primary);
+    width: 100%;
+    font-family: inherit;
+}
+
+.store-search input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.store-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-pill {
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.filter-pill:hover {
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+.filter-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+/* ---------- Store Grid ---------- */
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.store-empty {
+    text-align: center;
+    color: var(--text-tertiary);
+    margin-top: 40px;
+    font-size: 16px;
+}
+
+/* ---------- Product Card ---------- */
+.product-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 18px 45px var(--shadow-color);
+    transition: transform .35s ease, box-shadow .35s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover,
+.product-card:focus-visible {
+    transform: translateY(-10px) scale(1.015);
+    box-shadow: 0 40px 90px rgba(126, 87, 255, 0.20);
+}
+
+.product-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.product-thumb {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    background: linear-gradient(135deg, var(--accent-soft), transparent 70%);
+    overflow: hidden;
+}
+
+.product-thumb.has-image {
+    padding: 0;
+}
+
+.product-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-card-body {
+    padding: 26px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.product-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.product-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.product-badge.free {
+    background: rgba(60, 200, 130, 0.16);
+    color: #2fae74;
+}
+
+.product-badge.premium {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.product-badge.soon {
+    background: var(--surface-soft);
+    color: var(--text-tertiary);
+}
+
+.product-card-rating {
+    font-size: 13px;
+    color: #f5a623;
+    letter-spacing: 1px;
+}
+
+.product-card h3 {
+    font-size: 21px;
+    color: var(--text-heading);
+}
+
+.product-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.product-card-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 14px;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.product-card-btn:hover {
+    background: var(--accent-strong);
+    transform: scale(1.02);
+}
+
+/* ---------- Product Modal ---------- */
+.product-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--modal-overlay);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.product-box {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 32px;
+    border: 1px solid rgba(126, 87, 255, 0.15);
+    box-shadow: 0 30px 70px rgba(126, 87, 255, 0.12);
+    animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-modal-preview {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    background: linear-gradient(135deg, var(--accent-soft), transparent 70%);
+    border-radius: 32px 32px 0 0;
+    overflow: hidden;
+}
+
+.product-modal-preview.has-image {
+    padding: 0;
+}
+
+.product-modal-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-modal-content {
+    padding: 34px 40px 40px;
+}
+
+.product-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.product-rating {
+    font-size: 15px;
+    color: #f5a623;
+    letter-spacing: 1px;
+}
+
+.product-modal-content h2 {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--text-heading);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.product-modal-content > p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.product-features {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px 16px;
+    margin-bottom: 28px;
+}
+
+.product-features li {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.product-screenshots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.screenshot-placeholder {
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    background: var(--surface-soft);
+    border: 1px dashed var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    text-align: center;
+    padding: 8px;
+}
+
+.download-btn.buy-btn {
+    background: var(--accent);
+}
+
+/* ---------- Toast ---------- */
+.axo-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface);
+    color: var(--text-primary);
+    padding: 16px 26px;
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 100000;
+    max-width: 90vw;
+    text-align: center;
+}
+
+.axo-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    .product-modal-content {
+        padding: 28px 24px 32px;
+    }
+
+    .product-screenshots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

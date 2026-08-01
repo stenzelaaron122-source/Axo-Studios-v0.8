@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXO Studios</title>
+
+    <!-- Verhindert Theme-Flackern: Theme wird gesetzt, bevor CSS gerendert wird -->
+    <script>
+        (function () {
+            const saved = localStorage.getItem('axo-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/store.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         BACKGROUND EFFECTS
+    ========================================== -->
+    <div class="background-grid"></div>
+    <div class="background-gradient"></div>
+
+    <!-- ==========================================
+         PRODUCT MODAL (Free-Download & Premium-Preview)
+    ========================================== -->
+    <div class="product-modal" id="productModal">
+        <div class="product-box">
+            <span class="close-download" id="closeProductModal">&times;</span>
+
+            <div class="product-modal-preview" id="productPreview"></div>
+
+            <div class="product-modal-content">
+                <div class="product-modal-header">
+                    <span class="product-badge" id="productBadge">FREE</span>
+                    <div class="product-rating" id="productRating"></div>
+                </div>
+
+                <h2 id="productTitle">Produktname</h2>
+                <p id="productDescription">Beschreibung folgt.</p>
+
+                <ul class="product-features" id="productFeatures"></ul>
+
+                <div class="product-screenshots" id="productScreenshots"></div>
+
+                <button id="productActionBtn" class="download-btn">Download</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         GLOBAL NAVIGATION
+    ========================================== -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="assets/logo/logo.png" alt="AXO Studios Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+            <span class="logo-fallback">AXO Studios</span>
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#ui">UI</a>
+            <a href="#scripts">Scripts</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#store">Store</a>
+            <a href="#free">Free Stuff</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-buttons">
+            <button class="custom-btn">Custom Order</button>
+            <button class="theme-btn">🌙</button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         MAIN CONTENT AREA
+    ========================================== -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-badge">✦ AXO STUDIOS</div>
+            <h1>PREMIUM <span class="roblox">ROBLOX</span> UI <br> & SCRIPTING</h1>
+            <p>High-quality Roblox interfaces, optimized scripts and premium assets for your next experience.</p>
+            <div class="hero-buttons">
+                <button class="primary">Explore</button>
+                <button class="secondary">Portfolio</button>
+            </div>
+        </section>
+
+        <!-- WHY AXO -->
+        <section class="why-axo" id="why">
+            <h2>Why Choose AXO?</h2>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="icon">⚡</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Professional Roblox UI packages delivered quickly without sacrificing quality.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="icon">🎨</div>
+                    <h3>Modern Design</h3>
+                    <p>Premium interfaces inspired by modern apps and AAA game experiences.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="icon">📱</div>
+                    <h3>Responsive</h3>
+                    <p>Designed to work perfectly on PC, Tablet and Mobile devices.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="icon">💜</div>
+                    <h3>Made with Passion</h3>
+                    <p>Every interface is handcrafted instead of mass-produced.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUSTOM UI PACKAGES (Featured – rendered from data/products.js) -->
+        <section class="pricing" id="ui">
+            <h2>Custom UI Packages</h2>
+            <div class="store-grid" id="uiPackagesGrid"></div>
+        </section>
+
+        <!-- PREMADE TEMPLATES (Featured – rendered from data/products.js) -->
+        <section class="templates" id="templates">
+            <h2>Premade Templates</h2>
+            <div class="store-grid" id="templatesGrid"></div>
+        </section>
+
+        <!-- PREMIUM SCRIPTS (Featured – rendered from data/products.js) -->
+        <section class="scripts-section" id="scripts">
+            <h2>Premium Scripts</h2>
+            <p class="section-subtitle">Optimized Roblox systems built for performance and easy integration.</p>
+            <div class="store-grid" id="scriptsGrid"></div>
+        </section>
+
+        <!-- TUTORIALS -->
+        <section class="tutorials" id="tutorials">
+            <h2>Tutorials</h2>
+            <p class="section-subtitle">Learn how to use every product step by step.</p>
+            <div class="tutorial-grid">
+                <div class="tutorial-card reveal">🎥 Import your UI</div>
+                <div class="tutorial-card reveal">📱 UI Scaling</div>
+                <div class="tutorial-card reveal">⚡ Optimization</div>
+                <div class="tutorial-card reveal">🎨 Editing in Figma</div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO -->
+        <section class="portfolio" id="portfolio">
+            <h2>Portfolio</h2>
+            <p class="section-subtitle">A selection of projects and interface designs.</p>
+            <div class="portfolio-grid">
+                <div class="portfolio-item reveal"></div>
+                <div class="portfolio-item reveal"></div>
+                <div class="portfolio-item reveal"></div>
+                <div class="portfolio-item reveal"></div>
+                <div class="portfolio-item reveal"></div>
+                <div class="portfolio-item reveal"></div>
+            </div>
+        </section>
+
+        <!-- STORE (v0.8 – dynamisch aus data/products.js gerendert) -->
+        <section class="store" id="store">
+            <h2>🛍 AXO Store</h2>
+            <p class="section-subtitle">Discover UI packages, scripts and bundles – free or premium.</p>
+
+            <div class="store-controls">
+                <div class="store-search">
+                    <span>🔍</span>
+                    <input type="text" id="storeSearch" placeholder="Search products...">
+                </div>
+
+                <div class="store-filters" id="storeCategoryFilters">
+                    <button class="filter-pill active" data-filter-category="all">All</button>
+                    <button class="filter-pill" data-filter-category="ui">UI</button>
+                    <button class="filter-pill" data-filter-category="scripts">Scripts</button>
+                    <button class="filter-pill" data-filter-category="bundles">Bundles</button>
+                </div>
+
+                <div class="store-filters" id="storeTypeFilters">
+                    <button class="filter-pill active" data-filter-type="all">All</button>
+                    <button class="filter-pill" data-filter-type="free">Free</button>
+                    <button class="filter-pill" data-filter-type="premium">Premium</button>
+                </div>
+            </div>
+
+            <div class="store-grid" id="storeGrid"></div>
+
+            <p class="store-empty" id="storeEmpty" hidden>No products found – try a different filter or search term.</p>
+        </section>
+
+        <!-- FREE STUFF (nutzt dieselbe Produktkarte & dasselbe Modal wie der Store) -->
+        <section class="free-section" id="free">
+            <h2>Free Stuff</h2>
+            <p class="section-subtitle">Free UI packs and scripts for the community.</p>
+            <div class="store-grid" id="freeGrid"></div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="reviews">
+            <h2>Customer Reviews</h2>
+            <div class="reviews-grid">
+                <div class="review-card reveal">
+                    ⭐⭐⭐⭐⭐
+                    <p>"Amazing quality and super fast delivery!"</p>
+                </div>
+                <div class="review-card reveal">
+                    ⭐⭐⭐⭐⭐
+                    <p>"Exactly what my game needed."</p>
+                </div>
+                <div class="review-card reveal">
+                    ⭐⭐⭐⭐⭐
+                    <p>"Would definitely buy again."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section" id="faq">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item reveal">
+                <h3>How long does delivery take?</h3>
+                <p>Usually between 1 and 7 days depending on the project.</p>
+            </div>
+            <div class="faq-item reveal">
+                <h3>Can I request changes?</h3>
+                <p>Yes! Every custom package includes revisions.</p>
+            </div>
+            <div class="faq-item reveal">
+                <h3>Will I receive the Figma file?</h3>
+                <p>Yes, every custom UI includes the editable source file.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         GLOBAL FOOTER
+    ========================================== -->
+    <footer>
+        <h2>AXO Studios</h2>
+        <p>Professional Roblox UI & Scripting</p>
+        <button class="custom-btn">Create Custom Order</button>
+    </footer>
+
+    <!-- ==========================================
+         SCRIPTS
+    ========================================== -->
+    <script src="data/products.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/scroll.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/store.js"></script>
+
+
+</body>
+</html>

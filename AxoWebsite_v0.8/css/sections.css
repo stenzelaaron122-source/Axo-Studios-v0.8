@@ -1,0 +1,215 @@
+/* ===================================================
+   AXO STUDIOS - sections.css - Version 0.6
+=================================================== */
+
+section {
+    position: relative;
+    width: 100%;
+    padding: 160px 9% 80px; /* Oben Platz für die Fixed Navbar */
+    scroll-margin-top: 100px; /* Verhindert Abschneiden beim Navigieren */
+    overflow: hidden;
+}
+
+section h2 {
+    font-size: 58px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    text-align: center;
+    color: var(--text-heading);
+    margin-bottom: 18px;
+}
+
+.section-subtitle {
+    max-width: 760px;
+    margin: 0 auto 70px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* ===================================================
+   WHY AXO
+=================================================== */
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.why-card {
+    position: relative;
+    padding: 38px;
+    border-radius: 28px;
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 18px 45px var(--shadow-color);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-10px) scale(1.015);
+    box-shadow: 0 35px 80px rgba(126, 87, 255, 0.18);
+}
+
+.icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 26px;
+    font-size: 34px;
+    background: linear-gradient(135deg, rgba(126, 87, 255, 0.16), rgba(126, 87, 255, 0.05));
+}
+
+/* ===================================================
+   UNIVERSAL GRID
+   (.pricing/.templates/.scripts-section/.free-section/.store
+   nutzen alle .store-grid aus store.css statt eigener Klassen)
+=================================================== */
+.tutorial-grid,
+.portfolio-grid,
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* ===================================================
+   UNIVERSAL CARD
+=================================================== */
+.tutorial-card,
+.portfolio-item,
+.review-card,
+.faq-item {
+    position: relative;
+    overflow: hidden;
+    padding: 35px;
+    border-radius: 30px;
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 18px 45px var(--shadow-color);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.tutorial-card:hover,
+.portfolio-item:hover,
+.review-card:hover,
+.faq-item:hover {
+    transform: translateY(-10px) scale(1.015);
+    box-shadow: 0 40px 90px rgba(126, 87, 255, 0.20);
+}
+
+/* Border Glow Effekt */
+.tutorial-card::before,
+.portfolio-item::before,
+.review-card::before,
+.faq-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(126, 87, 255, 0.55), rgba(255, 255, 255, 0));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* ===================================================
+   TUTORIALS
+=================================================== */
+.tutorial-card {
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-heading);
+    cursor: pointer;
+}
+
+/* ===================================================
+   PORTFOLIO
+=================================================== */
+.portfolio-grid {
+    margin-top: 20px;
+}
+
+.portfolio-item {
+    height: 280px;
+    background: linear-gradient(135deg, rgba(126, 87, 255, 0.1), rgba(255, 255, 255, 0.5));
+    cursor: pointer;
+}
+
+/* ===================================================
+   REVIEWS
+=================================================== */
+.review-card {
+    text-align: center;
+}
+
+.review-card p {
+    color: var(--text-primary);
+    font-style: italic;
+    line-height: 1.8;
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+/* ===================================================
+   FAQ
+=================================================== */
+.faq-section {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.faq-item h3 {
+    margin-bottom: 12px;
+    font-size: 24px;
+    color: var(--text-heading);
+}
+
+.faq-item p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* ===================================================
+   FOOTER
+=================================================== */
+footer {
+    padding: 80px 9%;
+    text-align: center;
+    background: var(--surface-soft);
+    border-top: 1px solid var(--card-border);
+}
+
+footer h2 {
+    font-size: 42px;
+    margin-bottom: 16px;
+    font-weight: 800;
+}
+
+footer p {
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+footer .custom-btn {
+    margin: 0 auto;
+    display: inline-block;
+}

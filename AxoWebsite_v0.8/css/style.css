@@ -1,0 +1,167 @@
+@import url("navbar.css");
+@import url("hero.css");
+@import url("sections.css");
+@import url("store.css");
+@import url("animations.css");
+@import url("responsive.css");
+
+/* ===================================================
+   THEME VARIABLES (Light / Dark)
+=================================================== */
+:root {
+    --bg: #f6f6fb;
+    --bg-grid-dot: #d7c9ff;
+    --text-primary: #111111;
+    --text-heading: #171717;
+    --text-secondary: #666666;
+    --text-tertiary: #999999;
+    --text-muted: #727272;
+
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(255, 255, 255, 0.55);
+    --surface: #ffffff;
+    --surface-soft: #f8f7fc;
+
+    --navbar-bg: rgba(255, 255, 255, 0.72);
+    --navbar-border: rgba(255, 255, 255, 0.45);
+
+    --accent: #7b4dff;
+    --accent-strong: #6536ec;
+    --accent-soft: rgba(126, 87, 255, 0.16);
+
+    --modal-overlay: rgba(246, 246, 251, 0.98);
+    --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --bg: #0e0d14;
+    --bg-grid-dot: #3a2e66;
+    --text-primary: #f2f0fa;
+    --text-heading: #ffffff;
+    --text-secondary: #b7b3c6;
+    --text-tertiary: #8b8798;
+    --text-muted: #a49fb3;
+
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.10);
+    --surface: #1a1826;
+    --surface-soft: #201d2e;
+
+    --navbar-bg: rgba(20, 18, 30, 0.72);
+    --navbar-border: rgba(255, 255, 255, 0.08);
+
+    --accent: #9b7bff;
+    --accent-strong: #8763ff;
+    --accent-soft: rgba(155, 123, 255, 0.20);
+
+    --modal-overlay: rgba(14, 13, 20, 0.97);
+    --shadow-color: rgba(0, 0, 0, 0.45);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* ---------- Background Effects ---------- */
+.background-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: radial-gradient(var(--bg-grid-dot) 1px, transparent 1px);
+    background-size: 26px 26px;
+    opacity: 0.55;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.background-gradient {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background: radial-gradient(circle at 15% 20%, var(--accent-soft), transparent 35%),
+                radial-gradient(circle at 90% 75%, rgba(180, 120, 255, 0.20), transparent 40%),
+                var(--bg);
+    pointer-events: none;
+    transition: background 0.35s ease;
+}
+/* ===================================================
+   SHARED MODAL BASICS
+   (.close-download & .download-btn werden auch vom
+   Produkt-Modal in store.css wiederverwendet)
+=================================================== */
+
+/* Schließen-Button oben rechts in der Ecke */
+.close-download {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-size: 32px;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: 0.2s ease;
+    line-height: 1;
+    z-index: 1;
+}
+
+.close-download:hover {
+    color: var(--accent);
+    transform: scale(1.1);
+}
+
+/* Der finale Download-/Buy-Button */
+.download-btn {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 18px;
+    background: var(--accent);
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 25px rgba(123, 77, 255, 0.25);
+}
+
+.download-btn:hover {
+    background: var(--accent-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(123, 77, 255, 0.35);
+}
+
+.download-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+.download-btn.is-error {
+    background: #e5484d;
+    box-shadow: 0 10px 25px rgba(229, 72, 77, 0.25);
+}
+
+/* Sanfte Animation beim Öffnen (auch von .product-box genutzt) */
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
